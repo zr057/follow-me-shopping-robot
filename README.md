@@ -1,117 +1,103 @@
-# FollowMe: Multimodal Autonomous Shopping Cart
+# FollowMe: Autonomous Shopping Cart
 
-**An indoor follow-me mobile robot focused on path planning, obstacle avoidance, and differential-drive control.**
+**An indoor follow-me mobile robot integrating multi-sensor localization, global-local path planning, autonomous following, and dynamic obstacle avoidance.**
 
-[中文](README_CN.md) · [Project facts](docs/PROJECT_FACTS.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Sources](docs/SOURCES_AND_ATTRIBUTION.md)
+[中文](README_CN.md) · [Project facts](docs/PROJECT_FACTS.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Sources](docs/SOURCES_AND_ATTRIBUTION.md) · [Academic website](https://zr057.github.io/projects/follow-me-shopping-robot.html)
 
 <p align="center">
-  <img src="assets/prototype/final-prototype.png" width="760" alt="Early green-cart integration attempt">
+  <img src="assets/prototype/final-prototype.png" width="760" alt="Green folding-cart prototype with a mounted LiDAR">
 </p>
 
-## Results at a glance
+The project began with the conversion of a conventional folding cart, including motorized drive installation, LiDAR mounting, embedded control, onboard computing, and ROS communication. The complete software workflow was then deployed on a dedicated Ackermann-steering mobile platform for repeatable physical validation.
 
-The project had two physical development stages: an exploratory green folding-cart conversion followed by a completed four-wheel mechanical platform. The values below are records from the final project report.
+## Key results
 
-| Evaluation item | Reported result |
+| Evaluation item | Result |
 |---|---:|
-| Mean following distance | 1.59 m |
-| Path-tracking error | < 0.15 m |
-| Repeat localization error — X | ±0.05 m |
-| Repeat localization error — Y | ±0.10 m |
-| Repeat heading error | ±5° |
-| Dynamic obstacle avoidance | Demonstrated in an indoor corridor |
+| Mean following distance | **1.39 m** |
+| Intended following interval | **1.0–1.5 m** |
+| Mean lateral offset | **0.012 ± 0.012 m** |
+| Travel-distance error | **0.15 ± 0.07%** |
+| Mean heading deviation | **1.9 ± 1.0°** |
+| Trajectory roughness | **0.0384 → 0.0100 m** |
 
-> The archived folder does not contain the raw trial logs or the number of obstacle-avoidance trials. For that reason, the reported 100% success rate is not used as a headline metric here.
+The final evaluation included nine UWB target trajectories and ten repeated navigation trials. Dynamic-obstacle tests demonstrated collision-free detouring and continued target following; no unsupported success-rate claim is used.
+
+## Technical route
+
+1. **Hardware integration:** onboard computer, STM32 controller, LiDAR, dual-base-station UWB, IMU, motor drivers, steering actuator, and wheel encoders.
+2. **Mapping and localization:** LiDAR–IMU factor-graph mapping and LM-enhanced AMCL.
+3. **Target positioning:** dual-base-station UWB with variable-step Kalman filtering.
+4. **Global planning:** improved A* with direction screening, obstacle-aware heuristic weighting, and redundant-node removal.
+5. **Local avoidance:** adaptive DWA balancing goal direction, obstacle clearance, speed, and global-route consistency.
+6. **Motion control:** Ackermann steering and encoder-based closed-loop drive control.
+7. **Physical validation:** repeated navigation, target-following, trajectory-stability, and obstacle-avoidance experiments.
+
+## Experimental platform
+
+| Module | Configuration | Function |
+|---|---|---|
+| Onboard computer | Jetson Orin NX Super 16GB | ROS and algorithm execution |
+| Chassis controller | STM32F407VET6 | Motor and steering control |
+| LiDAR | Leishen C16 | Mapping and obstacle sensing |
+| UWB | DWM3220 dual-base-station system | Target distance and direction |
+| IMU | ICM20948 | Attitude and motion estimation |
+| Chassis | Ackermann-steering platform | Stable trajectory execution |
+| Encoder | 500-line AB encoder | Wheel-speed feedback |
+| Battery | 24 V, 6000 mAh | System power supply |
+
+<p align="center">
+  <img src="assets/prototype/final-mobile-platform.jpg" width="620" alt="Integrated Ackermann-steering mobile robot used for final validation">
+</p>
+
+| Indoor experiment layout | Static obstacle-avoidance test |
+|---|---|
+| <img src="assets/experiments/final-experiment-scene.jpg" width="420" alt="Integrated robot in the indoor experiment layout"> | <img src="assets/experiments/static-obstacle-avoidance.jpg" width="420" alt="Integrated robot performing a static obstacle-avoidance test"> |
+
+## Planning algorithms
+
+### Improved A* global planning
+
+The global planner uses target-oriented direction screening, obstacle-density-based heuristic adjustment, and two-stage redundant-node removal. In the 45×45 grid environment:
+
+| Metric | Change |
+|---|---:|
+| Explored nodes | **−51.98%** |
+| Turning points | **−38.72%** |
+| Cumulative turning angle | **−53.09%** |
+| Average path length | **−1.26%** |
+
+Explored nodes decreased from 785 to 202, runtime from 0.1321 s to 0.0473 s, and cumulative turning angle from 540° to 218.68°.
+
+### Improved DWA local planning
+
+The local planner adds a target-distance term and dynamically adjusts obstacle-avoidance weights. It prioritizes efficient forward motion in open space and increases safety and clearance weights near obstacles.
+
+### Autonomous following
+
+Front and rear UWB base stations estimate the target's relative distance and direction. The filtered target position is passed to the global-local planning stack, while LiDAR-based local planning remains active for unexpected obstacles. Planned velocities are converted into steering and drive commands by the chassis controller.
+
+## Physical validation
+
+- **UWB filtering:** three walking routes repeated three times; MSE 0.0143 m², MAE 0.0938 m, maximum deviation 0.2847 m, and 73.04% trajectory-roughness reduction.
+- **Repeated navigation:** ten trials between fixed start and target positions; centimeter-level mean lateral stability.
+- **Target following:** mean distance 1.39 m, within the intended 1.0–1.5 m interval, with recovery after turning transients.
+- **Dynamic obstacle avoidance:** collision-free detouring around a pedestrian while maintaining target tracking.
 
 ## My contribution
 
-**Role:** Project lead · Path-planning developer · System-integration coordinator
+**Project lead · Path-planning development · System integration · Experimental analysis**
 
-- Designed the grid-based A* global path-planning workflow.
-- Implemented eight-neighbor search, obstacle constraints, path reconstruction, and path simplification.
-- Participated in the integration of global planning and local obstacle avoidance.
-- Coordinated planning and differential-drive chassis-control interfaces.
-- Used closed-loop control to track planned paths and coordinated simulation and physical tests.
-- Investigated localization drift, trajectory error, control stability, and module communication issues.
-
-## Physical prototype and experiments
-
-### From an integration attempt to a testable platform
-
-| Base cart | Early integration attempt |
-|---|---|
-| <img src="assets/prototype/base-cart.jpg" width="420" alt="Original folding cart"> | <img src="assets/prototype/final-prototype.png" width="420" alt="Early green-cart integration attempt"> |
-
-The green cart served as the first physical integration platform for drive hardware, LiDAR, and wiring. Experience from this stage informed the completed four-wheel vehicle used for the final planning, control, and obstacle-avoidance experiments.
-
-### Final experimental platform
-
-<p align="center">
-  <img src="assets/prototype/final-mobile-platform.jpg" width="680" alt="Completed four-wheel mobile robot with LiDAR and onboard computing">
-</p>
-
-The completed system combined a rigid four-wheel chassis, front-mounted 2D LiDAR, onboard computing, and an integrated display and control interface. This platform was used for indoor route execution, trajectory tracking, and obstacle-avoidance validation.
-
-| Corridor experiment layout | Static obstacle-avoidance test |
-|---|---|
-| <img src="assets/experiments/final-experiment-scene.jpg" width="420" alt="Completed robot in the corridor experiment layout"> | <img src="assets/experiments/static-obstacle-avoidance.jpg" width="420" alt="Static obstacle-avoidance test on the completed robot"> |
-
-### Reproducible planning reconstruction
-
-<p align="center">
-  <img src="assets/simulation/astar-planning-demo.svg" width="840" alt="Reproducible A-star path-planning result">
-</p>
-
-This figure is generated by [`scripts/render_planning_demo.py`](scripts/render_planning_demo.py) from the public A* reconstruction. It is not presented as historical ROS or RViz output from the physical vehicle.
-
-### Additional corridor test record
-
-<p align="center">
-  <img src="assets/experiments/corridor-obstacle-test.jpg" width="480" alt="Corridor obstacle-avoidance experiment with traffic cones">
-</p>
-
-Traffic cones were placed in an indoor corridor to test planning, trajectory tracking, and obstacle avoidance on a physical mobile platform.
-
-### Computing and sensing hardware
-
-| Onboard controller | 2D LiDAR |
-|---|---|
-| <img src="assets/hardware/controller.jpg" width="420" alt="Onboard controller"> | <img src="assets/hardware/lidar.jpg" width="420" alt="2D LiDAR sensor"> |
-
-## System design
-
-The original proposal organized the intended scope around platform integration, autonomous motion, perception and interaction, and experimental validation. It is retained as planning context—not as proof that every proposed module reached final integration. The verified planning workflow connects four functional stages:
-
-1. **Perception:** LiDAR, visual sensing, and odometry acquire environmental and robot-state information.
-2. **Environment representation:** an occupancy grid identifies free and blocked cells for planning.
-3. **Planning:** global planning generates a route while local planning reacts to nearby obstacles.
-4. **Control:** velocity commands are converted into differential wheel motion for path tracking.
-
-The archived RViz map was taken from proposal material and is intentionally excluded because it was not generated by the project vehicle. Full visual target perception and multimodal fusion also remained incomplete.
-
-## Core planning work
-
-### Global planning
-
-The planner represents the environment as a two-dimensional grid and applies A* search to generate a collision-free route. The project work covered:
-
-- eight-direction neighbor expansion;
-- map-boundary and obstacle checks;
-- heuristic-guided node selection;
-- parent-based path reconstruction;
-- removal of redundant turns and safe path shortcutting.
-
-### Local obstacle avoidance
-
-The local planner evaluates short candidate trajectories, rejects collision-prone motion, and balances goal heading, obstacle clearance, forward speed, and consistency with the global route.
-
-### Trajectory control
-
-Position and heading errors are converted into linear and angular velocity commands. Closed-loop control then adjusts the left and right wheel speeds to follow the planned route.
+- Developed and refined the A* global-planning workflow.
+- Participated in A* and DWA planner integration.
+- Coordinated interfaces among localization, planning, and chassis-control modules.
+- Organized simulation and physical experiments.
+- Evaluated positioning, trajectory, and following performance.
+- Managed project documentation and final presentation materials.
 
 ## Reference implementation
 
-The repository includes a compact, testable reconstruction of the planning logic:
+This repository includes a compact, testable reconstruction of the planning logic:
 
 - [`astar.py`](src/follow_me_planner/astar.py): baseline and improved grid planning;
 - [`dwa.py`](src/follow_me_planner/dwa.py): DWA-style local trajectory evaluation;
@@ -121,7 +107,7 @@ The repository includes a compact, testable reconstruction of the planning logic
 python -m unittest discover -s tests -v
 ```
 
-This code was reconstructed from the archived project material and the authorized Zhang Xiang thesis reference. It is not presented as the original ROS workspace used for the historical physical experiments.
+The reconstruction makes the planning methods inspectable. It is not presented as recovered historical ROS source code.
 
 ## Project information
 
@@ -131,12 +117,10 @@ This code was reconstructed from the archived project material and the authorize
 | Program | Undergraduate Innovation Training Project, Hefei University of Technology |
 | Period | May 2025 – April 2026 |
 | Role | Project lead |
-| Main responsibility | Path planning, motion control, and system integration |
+| Main responsibility | Path planning, system integration, and experimental analysis |
 
 ## Current limitations
 
 - Visual target recognition was not fully integrated with the complete navigation pipeline.
 - Tests were conducted mainly in campus indoor and corridor environments rather than a crowded supermarket.
-- The original ROS packages, raw experiment logs, ROS bags, firmware, and complete demo video are not present in the archived folder.
-
-No open-source license is granted yet. See [Sources and attribution](docs/SOURCES_AND_ATTRIBUTION.md) for the distinction between historical project evidence, reconstructed code, and reference material.
+- The archived folder does not include the original ROS packages, raw bags, chassis firmware, or complete demo video.

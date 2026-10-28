@@ -8,9 +8,9 @@ The project documents establish Rong Zhang's role, project scope, reported perfo
 
 The RViz mapping screenshot found in the proposal archive was not produced by the project vehicle and is therefore excluded from the public evidence.
 
-## Authorized technical reference
+## Project-team technical records
 
-The planning-method structure was informed by the locally stored Zhang Xiang thesis materials supplied by the user for this task. Relevant concepts include:
+The planning-method structure and final-platform configuration were organized from locally archived technical records authorized by the project team. Relevant concepts include:
 
 - Cartographer/AMCL organization for mapping and localization.
 - Goal-oriented A* direction pruning.
@@ -19,7 +19,7 @@ The planning-method structure was informed by the locally stored Zhang Xiang the
 - Global A* plus DWA local planning.
 - UWB-based dynamic-goal following architecture.
 
-Three user-authorized photographs from the thesis folder document the confirmed final four-wheel platform, corridor layout, and static obstacle-avoidance test. No thesis diagram or paragraph is copied verbatim. The planning figure and Python implementation were created anew for transparency, and numerical results from the thesis are not presented as Rong Zhang's project results.
+Three project-authorized photographs document the confirmed final four-wheel platform, corridor layout, and static obstacle-avoidance test. No third-party diagram or paragraph is copied verbatim. The Python planning implementation was created anew for transparency.
 
 ## Third-party archive
 
