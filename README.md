@@ -1,8 +1,10 @@
 # FollowMe: Autonomous Shopping Cart
 
+## [View the complete project on my research portfolio](https://zr057.github.io/projects/follow-me-shopping-robot.html)
+
 **An indoor follow-me mobile robot integrating multi-sensor localization, global-local path planning, autonomous following, and dynamic obstacle avoidance.**
 
-[中文](README_CN.md) · [Project facts](docs/PROJECT_FACTS.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Sources](docs/SOURCES_AND_ATTRIBUTION.md) · [Academic website](https://zr057.github.io/projects/follow-me-shopping-robot.html)
+[Research portfolio](https://zr057.github.io) · [中文](README_CN.md) · [Project facts](docs/PROJECT_FACTS.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Sources](docs/SOURCES_AND_ATTRIBUTION.md)
 
 <p align="center">
   <img src="assets/prototype/final-prototype.png" width="760" alt="Green folding-cart prototype with a mounted LiDAR">

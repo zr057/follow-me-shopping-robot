@@ -1,8 +1,10 @@
 # FollowMe 自主跟随购物车
 
+## [在个人学术网站中查看完整项目](https://zr057.github.io/projects/follow-me-shopping-robot.html)
+
 **面向室内智慧零售场景，集成多传感器定位、全局—局部路径规划、自主跟随与动态避障的大创项目。**
 
-[English](README.md) · [项目事实](docs/PROJECT_FACTS.md) · [复现说明](docs/REPRODUCIBILITY.md) · [资料说明](docs/SOURCES_AND_ATTRIBUTION.md) · [个人学术网站](https://zr057.github.io/projects/follow-me-shopping-robot.html)
+[个人学术网站](https://zr057.github.io) · [English](README.md) · [项目事实](docs/PROJECT_FACTS.md) · [复现说明](docs/REPRODUCIBILITY.md) · [资料说明](docs/SOURCES_AND_ATTRIBUTION.md)
 
 <p align="center">
   <img src="assets/prototype/final-prototype.png" width="760" alt="安装激光雷达的绿色折叠购物车原型">
