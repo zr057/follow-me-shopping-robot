@@ -12,6 +12,9 @@
 
 The project began with the conversion of a conventional folding cart, including motorized drive installation, LiDAR mounting, embedded control, onboard computing, and ROS communication. The complete software workflow was then deployed on a dedicated Ackermann-steering mobile platform for repeatable physical validation.
 
+**Original integrated system:** ROS distributed architecture, C++ sensor interfaces, STM32 chassis control, and MATLAB planning experiments.  
+**Public repository:** a compact Python reference reconstruction that makes the A* and DWA planning logic readable and testable; it is not presented as the archived historical ROS source.
+
 ## Key results
 
 | Evaluation item | Result |
@@ -29,7 +32,7 @@ The final evaluation included nine UWB target trajectories and ten repeated navi
 
 1. **Hardware integration:** onboard computer, STM32 controller, LiDAR, dual-base-station UWB, IMU, motor drivers, steering actuator, and wheel encoders.
 2. **Mapping and localization:** LiDAR–IMU factor-graph mapping and LM-enhanced AMCL.
-3. **Target positioning:** dual-base-station UWB with variable-step Kalman filtering.
+3. **Target positioning:** two vehicle-mounted UWB receivers and one target tag; AoA/PDOA provides relative bearing, ranging provides distance, and variable-step Kalman filtering stabilizes the target state.
 4. **Global planning:** improved A* with direction screening, obstacle-aware heuristic weighting, and redundant-node removal.
 5. **Local avoidance:** adaptive DWA balancing goal direction, obstacle clearance, speed, and global-route consistency.
 6. **Motion control:** Ackermann steering and encoder-based closed-loop drive control.
@@ -77,7 +80,7 @@ The local planner adds a target-distance term and dynamically adjusts obstacle-a
 
 ### Autonomous following
 
-Front and rear UWB base stations estimate the target's relative distance and direction. The filtered target position is passed to the global-local planning stack, while LiDAR-based local planning remains active for unexpected obstacles. Planned velocities are converted into steering and drive commands by the chassis controller.
+Front and rear UWB receivers obtain the target's relative direction and range. This layout extends directional coverage without presenting the two-receiver arrangement as three-anchor TOA trilateration. The filtered target state is passed to the global-local planning stack, while LiDAR-based local planning remains active for unexpected obstacles. Planned velocities are converted into steering and drive commands by the chassis controller.
 
 ## Physical validation
 
@@ -117,7 +120,7 @@ The reconstruction makes the planning methods inspectable. It is not presented a
 |---|---|
 | Project | Multimodal Perception Autonomous Follow-Me Shopping Cart for Smart Retail |
 | Program | Undergraduate Innovation Training Project, Hefei University of Technology |
-| Period | May 2025 – April 2026 |
+| Period | April 2025 – April 2026 |
 | Role | Project lead |
 | Main responsibility | Path planning, system integration, and experimental analysis |
 
