@@ -2,14 +2,14 @@
 
 **[完整项目页面](https://zr057.github.io/projects/follow-me-shopping-robot.html)** · **[English](README.md)** · **[复现说明](docs/REPRODUCIBILITY.md)**
 
-本项目研究如何利用UWB目标感知、全局—局部路径规划和阿克曼运动控制，在测量波动、目标移动和室内障碍物条件下实现稳定跟随。
+本项目研究如何利用UWB目标感知、全局—局部路径规划和阿克曼运动控制，在测量波动、目标移动和室内障碍物条件下实现稳定跟随。完整流程首先在搭载Jetson的阿克曼移动机器人上完成开发与验证，随后探索将已验证系统迁移到全尺寸绿色购物车原型。
 
 | 研究问题 | 我的职责 | 主要方法 | 验证范围 |
 | --- | --- | --- | --- |
 | 目标位置和局部障碍物不断变化时，移动平台如何保持稳定跟随？ | 项目负责人；路径规划、系统集成与实验分析 | UWB距离/方位、变步长卡尔曼滤波、改进A*、自适应DWA、ROS与STM32控制 | 9组UWB轨迹和10次重复导航实验 |
 
 <p align="center">
-  <img src="assets/prototype/final-prototype.png" width="760" alt="绿色购物车研究平台">
+  <img src="assets/prototype/final-mobile-platform.jpg" width="620" alt="用于开发和验证自主跟随系统的阿克曼移动机器人">
 </p>
 
 ## 核心证据
@@ -59,10 +59,6 @@
 | 底盘 | 阿克曼转向平台 | 轨迹执行 |
 | 编码器 | 500线AB编码器 | 轮速反馈 |
 
-<p align="center">
-  <img src="assets/prototype/final-mobile-platform.jpg" width="620" alt="用于最终验证的阿克曼移动平台">
-</p>
-
 | 室内实验场景 | 静态避障测试 |
 | --- | --- |
 | <img src="assets/experiments/final-experiment-scene.jpg" width="420" alt="室内实验场景中的移动平台"> | <img src="assets/experiments/static-obstacle-avoidance.jpg" width="420" alt="静态避障测试"> |
@@ -71,6 +67,14 @@
 - **重复导航：** 固定起终点完成10次实验，平均横向偏差为0.012 ± 0.012 m，平均航向偏差为1.9 ± 1.0°。
 - **目标跟随：** 平均距离为1.39 m，转弯过渡后能够回到1.0–1.5 m期望区间。
 - **障碍规避：** 实车实验验证了避障过程中跟随流程能够继续运行。
+
+## 向购物车原型迁移
+
+在阿克曼研究平台完成感知、规划、跟随和控制流程验证后，团队进一步探索将系统迁移至全尺寸购物车。该应用转化阶段重点研究电动驱动改装、激光雷达布置、车载计算设备安装、电源与控制器封装，以及购物辅助载体所需的机械空间。绿色购物车在这里作为迁移原型展示，不作为上述量化结果的实验平台。
+
+<p align="center">
+  <img src="assets/prototype/final-prototype.png" width="760" alt="全尺寸绿色购物车迁移原型">
+</p>
 
 ## 我的贡献
 
