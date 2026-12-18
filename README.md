@@ -2,14 +2,14 @@
 
 **[Complete project page](https://zr057.github.io/projects/follow-me-shopping-robot.html)** · **[中文](README_CN.md)** · **[Reproducibility](docs/REPRODUCIBILITY.md)**
 
-An indoor mobile-robot project investigating how UWB target sensing, global-local path planning, and Ackermann motion control can support stable target following under measurement noise, moving goals, and obstacles.
+An indoor mobile-robot project investigating how UWB target sensing, global-local path planning, and Ackermann motion control can support stable target following under measurement noise, moving goals, and obstacles. The complete workflow was first developed and validated on a Jetson-based Ackermann mobile robot; the validated system was then explored for transfer to a full-scale green shopping-cart prototype.
 
 | Research question | My role | Main methods | Validation |
 | --- | --- | --- | --- |
 | How can a mobile platform maintain stable indoor following while the target and local obstacle configuration change? | Project lead; path-planning development, system integration, and experimental analysis | UWB range/bearing, variable-step Kalman filtering, improved A*, adaptive DWA, ROS, and STM32 control | Nine UWB trajectories and ten repeated navigation trials |
 
 <p align="center">
-  <img src="assets/prototype/final-prototype.png" width="760" alt="Green shopping-cart research platform">
+  <img src="assets/prototype/final-mobile-platform.jpg" width="620" alt="Ackermann mobile robot used to develop and validate the autonomous following system">
 </p>
 
 ## Evidence at a glance
@@ -59,10 +59,6 @@ The local planner adds a target-distance term and adjusts obstacle-avoidance wei
 | Chassis | Ackermann-steering platform | Trajectory execution |
 | Encoder | 500-line AB encoder | Wheel-speed feedback |
 
-<p align="center">
-  <img src="assets/prototype/final-mobile-platform.jpg" width="620" alt="Ackermann-steering mobile platform used for final validation">
-</p>
-
 | Indoor experiment layout | Static obstacle-avoidance test |
 | --- | --- |
 | <img src="assets/experiments/final-experiment-scene.jpg" width="420" alt="Mobile platform in the indoor experiment layout"> | <img src="assets/experiments/static-obstacle-avoidance.jpg" width="420" alt="Static obstacle-avoidance test"> |
@@ -71,6 +67,14 @@ The local planner adds a target-distance term and adjusts obstacle-avoidance wei
 - **Repeated navigation:** ten trials between fixed start and target positions, with a mean lateral offset of 0.012 ± 0.012 m and a mean heading deviation of 1.9 ± 1.0°.
 - **Target following:** mean distance 1.39 m, maintained within the intended 1.0–1.5 m interval after turning transients.
 - **Obstacle avoidance:** physical tests demonstrated detouring while the target-following workflow remained active.
+
+## Transfer to the shopping-cart prototype
+
+After the sensing, planning, following, and control workflow had been validated on the Ackermann research platform, the team explored transferring it to a full-scale shopping cart. This application-oriented stage focused on motorized-drive conversion, LiDAR placement, onboard-computing installation, power and controller packaging, and the mechanical space required for a practical shopping-assistance carrier. The green cart is presented as a transfer prototype rather than as the platform used for the quantitative results above.
+
+<p align="center">
+  <img src="assets/prototype/final-prototype.png" width="760" alt="Full-scale green shopping-cart transfer prototype">
+</p>
 
 ## My contribution
 
