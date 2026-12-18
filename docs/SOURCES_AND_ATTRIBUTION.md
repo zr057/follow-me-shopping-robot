@@ -1,26 +1,14 @@
-# Sources and attribution
+# Documentation and attribution
 
-## Undergraduate project sources
+The public narrative consolidates the undergraduate project's application, design and experiment records, final report, code materials, and physical-test evidence.
 
-The repository narrative is based on the archived project application, interim report, design/experiment report, and formal final report for **“面向智慧零售的多模态感知自主跟随购物车”**.
+## Evidence boundary
 
-The project documents establish Rong Zhang's role, project scope, reported performance, limitations, and the historical development timeline.
+- Only images with verifiable project meaning are used in the public README.
+- A proposal-stage RViz image is excluded because it was not produced by the physical project vehicle.
+- LiDAR-IMU mapping and AMCL localization are described as simulation research rather than physical-system evidence.
+- Public Python files reconstruct the reported planning concepts and are not labeled as the original ROS source.
 
-The RViz mapping screenshot found in the proposal archive was not produced by the project vehicle and is therefore excluded from the public evidence.
+## Third-party material
 
-## Project-team technical records
-
-The planning-method structure and final-platform configuration were organized from locally archived technical records authorized by the project team. Relevant concepts include:
-
-- Cartographer/AMCL organization for mapping and localization.
-- Goal-oriented A* direction pruning.
-- Obstacle-density-aware heuristic weighting.
-- Two-stage redundant-node removal.
-- Global A* plus DWA local planning.
-- UWB-based dynamic-goal following architecture.
-
-Three project-authorized photographs document the confirmed final four-wheel platform, corridor layout, and static obstacle-avoidance test. No third-party diagram or paragraph is copied verbatim. The Python planning implementation was created anew for transparency.
-
-## Third-party archive
-
-The archived `Shopping Robot of HFUT.rar` contains an older `ros_arduino_bridge` distribution, a CH341 serial driver, and motor documentation. These materials are not copied into this repository because their upstream licenses and compatibility need separate review.
+Vendor drivers, embedded SDKs, product manuals, and separately licensed ROS packages are not redistributed in this repository. Their names are used only where needed to describe the project configuration.
