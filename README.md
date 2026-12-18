@@ -2,7 +2,7 @@
 
 **[Complete project page](https://zr057.github.io/projects/follow-me-shopping-robot.html)** · **[中文](README_CN.md)** · **[Reproducibility](docs/REPRODUCIBILITY.md)**
 
-An indoor mobile-robot project investigating how UWB target sensing, global-local path planning, and Ackermann motion control can support stable target following under measurement noise, moving goals, and obstacles. The complete workflow was first developed and validated on a Jetson-based Ackermann mobile robot; the validated system was then explored for transfer to a full-scale green shopping-cart prototype.
+An indoor mobile-robot project investigating how UWB target sensing, global-local path planning, and Ackermann motion control can support stable target following under measurement noise, moving goals, and obstacles. The complete workflow was first developed and validated on a Jetson-based Ackermann mobile robot; the validated system was then explored for transfer to a shopping-cart application prototype.
 
 | Research question | My role | Main methods | Validation |
 | --- | --- | --- | --- |
@@ -70,10 +70,10 @@ The local planner adds a target-distance term and adjusts obstacle-avoidance wei
 
 ## Transfer to the shopping-cart prototype
 
-After the sensing, planning, following, and control workflow had been validated on the Ackermann research platform, the team explored transferring it to a full-scale shopping cart. This application-oriented stage focused on motorized-drive conversion, LiDAR placement, onboard-computing installation, power and controller packaging, and the mechanical space required for a practical shopping-assistance carrier. The green cart is presented as a transfer prototype rather than as the platform used for the quantitative results above.
+After the sensing, planning, following, and control workflow had been validated on the Ackermann research platform, the team explored transferring it to a shopping-cart application prototype. This application-oriented stage focused on motorized-drive conversion, LiDAR placement, onboard-computing installation, power and controller packaging, and the mechanical space required for a practical shopping-assistance carrier. The application prototype is presented as a transfer platform rather than as the platform used for the quantitative results above.
 
 <p align="center">
-  <img src="assets/prototype/final-prototype.png" width="760" alt="Full-scale green shopping-cart transfer prototype">
+  <img src="assets/prototype/final-prototype.png" width="760" alt="Shopping-cart application prototype">
 </p>
 
 ## My contribution
