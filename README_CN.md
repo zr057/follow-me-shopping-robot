@@ -47,10 +47,11 @@
 
 改进A*/DWA融合流程在MATLAB中完成五种动态场景验证，覆盖换道、转弯、U形掉头和移动障碍物规避。改进评价函数综合航向、障碍物距离和速度，使局部轨迹保持全局路径引导。
 
-| MATLAB原始结果 | ROS实验原始输出 |
-| --- | --- |
-| <img src="assets/experiments/astar-comparison-30x30-en.png" width="420" alt="30乘30栅格地图上的传统A星与改进A星路径对比"> | <img src="assets/experiments/ros-improved-planner.png" width="420" alt="ROS避障实验中的改进规划器输出"> |
-| 30×30地图上的传统A*（红）与改进A*（绿）路径。 | 实车实验中的全局路径引导与局部障碍物规避。 |
+<p align="center">
+  <img src="assets/experiments/astar-comparison-45x45-en.png" width="560" alt="45乘45栅格地图上的传统A星与改进A星路径对比">
+</p>
+
+<p align="center"><em>材料中的英文MATLAB原图：45×45地图上的传统A*（红）与改进A*（绿）路径。</em></p>
 
 ## 实验平台与实车验证
 
@@ -64,9 +65,10 @@
 | 实验平台 | ROS移动机器人 | 轨迹执行与实车验证 |
 | 编码器 | 500线AB编码器 | 轮速反馈 |
 
-| 室内实验场景 | 静态避障测试 |
+| 静态避障 | 动态避障 |
 | --- | --- |
-| <img src="assets/experiments/final-experiment-scene.jpg" width="420" alt="室内实验场景中的移动平台"> | <img src="assets/experiments/static-obstacle-avoidance.jpg" width="420" alt="静态避障测试"> |
+| <img src="assets/experiments/ros-static-avoidance.png" width="360" alt="静态避障实验的ROS输出"> | <img src="assets/experiments/ros-dynamic-avoidance.png" width="360" alt="动态避障实验的ROS输出"> |
+| 静态障碍区域与移动机器人实际轨迹。 | 静态和动态障碍区域与移动机器人实际轨迹。 |
 
 - **UWB滤波：** 3条行走路线各重复3次，MSE为0.0143 m²，MAE为0.0938 m，最大偏差为0.2847 m，轨迹粗糙度下降73.04%。
 - **重复导航：** 固定起终点完成10次实验，平均横向偏差为0.012 ± 0.012 m，平均航向偏差为1.9 ± 1.0°。

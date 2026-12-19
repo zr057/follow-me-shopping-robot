@@ -10,6 +10,7 @@ Images in this directory come from the archived undergraduate project and the us
 | `experiments/corridor-obstacle-test.jpg` | `图片3.jpg` | Corridor obstacle-avoidance experiment |
 | `experiments/final-experiment-scene.jpg` | Project-team final-platform archive | Completed platform in the corridor test layout |
 | `experiments/static-obstacle-avoidance.jpg` | Project-team final-platform archive | Static obstacle-avoidance test |
-| `experiments/astar-comparison-30x30-en.png` | Original English MATLAB output in the project materials | Baseline and improved A* comparison on a 30×30 grid map |
-| `experiments/ros-improved-planner.png` | Original ROS experiment output in the project materials | Global-route guidance and local obstacle avoidance |
+| `experiments/astar-comparison-45x45-en.png` | Original English MATLAB output in the project materials | Baseline and improved A* comparison on a 45×45 grid map |
+| `experiments/ros-static-avoidance.png` | Original ROS experiment output in the project materials | Static-obstacle path-planning result |
+| `experiments/ros-dynamic-avoidance.png` | Original ROS experiment output in the project materials | Dynamic-obstacle path-planning result |
 | `architecture/technical-route.png` | `技术路线.png` | Project technical route |

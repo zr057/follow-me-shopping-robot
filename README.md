@@ -47,10 +47,11 @@ The larger numerical example belongs specifically to the **45×45 map**, rather 
 
 The fused A*/DWA workflow was evaluated in five MATLAB scenarios covering lane changes, turns, a U-turn, and moving-obstacle avoidance. The improved evaluation function kept local trajectories consistent with the globally planned route while accounting for heading, obstacle clearance, and speed.
 
-| Original MATLAB result | Original ROS experiment output |
-| --- | --- |
-| <img src="assets/experiments/astar-comparison-30x30-en.png" width="420" alt="Baseline and improved A-star paths on a 30 by 30 grid map"> | <img src="assets/experiments/ros-improved-planner.png" width="420" alt="Improved planner during a ROS obstacle-avoidance experiment"> |
-| Baseline A* (red) and improved A* (green) on the 30×30 map. | Global-route guidance and local obstacle avoidance in the physical-platform experiment. |
+<p align="center">
+  <img src="assets/experiments/astar-comparison-45x45-en.png" width="560" alt="Baseline and improved A-star paths on a 45 by 45 grid map">
+</p>
+
+<p align="center"><em>Original English MATLAB result: baseline A* (red) and improved A* (green) on the 45×45 map.</em></p>
 
 ## Physical platform and validation
 
@@ -64,9 +65,10 @@ The fused A*/DWA workflow was evaluated in five MATLAB scenarios covering lane c
 | Platform | ROS mobile robot | Trajectory execution and physical validation |
 | Encoder | 500-line AB encoder | Wheel-speed feedback |
 
-| Indoor experiment layout | Static obstacle-avoidance test |
+| Static obstacle avoidance | Dynamic obstacle avoidance |
 | --- | --- |
-| <img src="assets/experiments/final-experiment-scene.jpg" width="420" alt="Mobile platform in the indoor experiment layout"> | <img src="assets/experiments/static-obstacle-avoidance.jpg" width="420" alt="Static obstacle-avoidance test"> |
+| <img src="assets/experiments/ros-static-avoidance.png" width="360" alt="ROS output from the static obstacle-avoidance experiment"> | <img src="assets/experiments/ros-dynamic-avoidance.png" width="360" alt="ROS output from the dynamic obstacle-avoidance experiment"> |
+| Original ROS result with static-obstacle regions and the executed path. | Original ROS result with static and moving-obstacle regions and the executed path. |
 
 - **UWB filtering:** three walking routes repeated three times; MSE 0.0143 m², MAE 0.0938 m, maximum deviation 0.2847 m, and 73.04% trajectory-roughness reduction.
 - **Repeated navigation:** ten trials between fixed start and target positions, with a mean lateral offset of 0.012 ± 0.012 m and a mean heading deviation of 1.9 ± 1.0°.
