@@ -49,7 +49,7 @@ The fused A*/DWA workflow was evaluated in five MATLAB scenarios covering lane c
 
 | Original MATLAB result | Original ROS experiment output |
 | --- | --- |
-| <img src="assets/experiments/astar-comparison-30x30.png" width="420" alt="Baseline and improved A-star paths on a 30 by 30 grid map"> | <img src="assets/experiments/ros-improved-planner.png" width="420" alt="Improved planner during a ROS obstacle-avoidance experiment"> |
+| <img src="assets/experiments/astar-comparison-30x30-en.png" width="420" alt="Baseline and improved A-star paths on a 30 by 30 grid map"> | <img src="assets/experiments/ros-improved-planner.png" width="420" alt="Improved planner during a ROS obstacle-avoidance experiment"> |
 | Baseline A* (red) and improved A* (green) on the 30×30 map. | Global-route guidance and local obstacle avoidance in the physical-platform experiment. |
 
 ## Physical platform and validation

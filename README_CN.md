@@ -49,7 +49,7 @@
 
 | MATLAB原始结果 | ROS实验原始输出 |
 | --- | --- |
-| <img src="assets/experiments/astar-comparison-30x30.png" width="420" alt="30乘30栅格地图上的传统A星与改进A星路径对比"> | <img src="assets/experiments/ros-improved-planner.png" width="420" alt="ROS避障实验中的改进规划器输出"> |
+| <img src="assets/experiments/astar-comparison-30x30-en.png" width="420" alt="30乘30栅格地图上的传统A星与改进A星路径对比"> | <img src="assets/experiments/ros-improved-planner.png" width="420" alt="ROS避障实验中的改进规划器输出"> |
 | 30×30地图上的传统A*（红）与改进A*（绿）路径。 | 实车实验中的全局路径引导与局部障碍物规避。 |
 
 ## 实验平台与实车验证
