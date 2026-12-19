@@ -2,7 +2,7 @@
 
 **[Complete project page](https://zr057.github.io/projects/follow-me-shopping-robot.html)** · **[中文](README_CN.md)** · **[Reproducibility](docs/REPRODUCIBILITY.md)**
 
-An indoor mobile-robot project investigating how UWB target sensing, global-local path planning, and Ackermann motion control can support stable target following under measurement noise, moving goals, and obstacles. The complete workflow was first developed and validated on a Jetson-based Ackermann mobile robot; the validated system was then explored for transfer to a shopping-cart application prototype.
+An indoor mobile-robot project investigating how UWB target sensing, global-local path planning, and motion control can support stable target following under measurement noise, moving goals, and obstacles. The complete workflow was first developed and validated on a Jetson-based Ackermann research platform; the validated system was then applied to a differential-drive shopping-cart prototype.
 
 | Research question | My role | Main methods | Validation |
 | --- | --- | --- | --- |
@@ -68,12 +68,12 @@ The local planner adds a target-distance term and adjusts obstacle-avoidance wei
 - **Target following:** mean distance 1.39 m, maintained within the intended 1.0–1.5 m interval after turning transients.
 - **Obstacle avoidance:** physical tests demonstrated detouring while the target-following workflow remained active.
 
-## Transfer to the shopping-cart prototype
+## Application on the differential-drive shopping-cart prototype
 
-After the sensing, planning, following, and control workflow had been validated on the Ackermann research platform, the team explored transferring it to a shopping-cart application prototype. This application-oriented stage focused on motorized-drive conversion, LiDAR placement, onboard-computing installation, power and controller packaging, and the mechanical space required for a practical shopping-assistance carrier. The application prototype is presented as a transfer platform rather than as the platform used for the quantitative results above.
+After the sensing, planning, following, and control workflow had been validated on the Ackermann research platform, the team applied it to a differential-drive shopping-cart prototype. This application stage adapted motion commands to differential steering and integrated the motorized drive, LiDAR, onboard computing, power supply, and controllers within the cart structure. The quantitative results above were obtained on the Ackermann research platform; the shopping-cart prototype is the differential-drive application platform.
 
 <p align="center">
-  <img src="assets/prototype/final-prototype.png" width="760" alt="Shopping-cart application prototype">
+  <img src="assets/prototype/final-prototype.png" width="760" alt="Differential-drive shopping-cart application prototype">
 </p>
 
 ## My contribution
