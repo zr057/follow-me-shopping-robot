@@ -4,8 +4,6 @@ Images in this directory come from the archived undergraduate project and the us
 
 | Repository file | Archived source file | Use |
 |---|---|---|
-| `prototype/final-prototype.png` | `小车原型.png` | Early green-cart hardware integration attempt; not the final test platform |
-| `prototype/base-cart.jpg` | `车.jpg` | Cart before integration |
 | `prototype/final-mobile-platform.jpg` | Project-team final-platform archive | Completed four-wheel experimental platform |
 | `hardware/controller.jpg` | `控制器.jpg` | Onboard controller |
 | `hardware/lidar.jpg` | `摄像头.jpg` | 2D LiDAR; the archived filename was incorrect |

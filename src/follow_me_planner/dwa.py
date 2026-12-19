@@ -1,4 +1,4 @@
-"""Compact DWA-style local planner for a differential-drive robot."""
+"""Compact DWA-style local planner for a mobile robot."""
 
 from __future__ import annotations
 

@@ -1,7 +1,6 @@
-"""Baseline and research-inspired grid A* planners.
+"""Baseline and improved grid A* planners.
 
-The improved mode is a transparent reconstruction from archived research
-descriptions. It combines goal-oriented direction pruning, obstacle-aware
+The improved mode combines goal-oriented direction pruning, obstacle-aware
 heuristic weighting, and collision-checked path simplification.
 """
 

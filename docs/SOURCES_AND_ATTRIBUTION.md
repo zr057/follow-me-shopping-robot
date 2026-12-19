@@ -2,12 +2,12 @@
 
 The public narrative consolidates the undergraduate project's application, design and experiment records, final report, code materials, and physical-test evidence.
 
-## Evidence boundary
+## Evidence sources
 
 - Only images with verifiable project meaning are used in the public README.
-- A proposal-stage RViz image is excluded because it was not produced by the physical project vehicle.
-- LiDAR-IMU mapping and AMCL localization are described as simulation research rather than physical-system evidence.
-- Public Python files reconstruct the reported planning concepts and are not labeled as the original ROS source.
+- MATLAB scripts and result files support the planning-algorithm comparisons.
+- ROS package files, navigation parameters, maps, and bag records support the platform-integration and physical-validation description.
+- Public Python files provide standalone reference implementations of the reported planning methods.
 
 ## Third-party material
 
