@@ -47,6 +47,11 @@ The larger numerical example belongs specifically to the **45×45 map**, rather 
 
 The fused A*/DWA workflow was evaluated in five MATLAB scenarios covering lane changes, turns, a U-turn, and moving-obstacle avoidance. The improved evaluation function kept local trajectories consistent with the globally planned route while accounting for heading, obstacle clearance, and speed.
 
+| Original MATLAB result | Original ROS experiment output |
+| --- | --- |
+| <img src="assets/experiments/astar-comparison-30x30.png" width="420" alt="Baseline and improved A-star paths on a 30 by 30 grid map"> | <img src="assets/experiments/ros-improved-planner.png" width="420" alt="Improved planner during a ROS obstacle-avoidance experiment"> |
+| Baseline A* (red) and improved A* (green) on the 30×30 map. | Global-route guidance and local obstacle avoidance in the physical-platform experiment. |
+
 ## Physical platform and validation
 
 | Module | Configuration | Function |

@@ -47,6 +47,11 @@
 
 改进A*/DWA融合流程在MATLAB中完成五种动态场景验证，覆盖换道、转弯、U形掉头和移动障碍物规避。改进评价函数综合航向、障碍物距离和速度，使局部轨迹保持全局路径引导。
 
+| MATLAB原始结果 | ROS实验原始输出 |
+| --- | --- |
+| <img src="assets/experiments/astar-comparison-30x30.png" width="420" alt="30乘30栅格地图上的传统A星与改进A星路径对比"> | <img src="assets/experiments/ros-improved-planner.png" width="420" alt="ROS避障实验中的改进规划器输出"> |
+| 30×30地图上的传统A*（红）与改进A*（绿）路径。 | 实车实验中的全局路径引导与局部障碍物规避。 |
+
 ## 实验平台与实车验证
 
 | 模块 | 配置 | 作用 |
