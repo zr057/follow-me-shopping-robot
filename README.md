@@ -2,7 +2,7 @@
 
 **[Complete project page](https://zr057.github.io/projects/follow-me-shopping-robot.html)** · **[中文](README_CN.md)** · **[Reproducibility](docs/REPRODUCIBILITY.md)**
 
-An indoor mobile-robot project investigating how UWB target sensing, global-local path planning, and motion control can support stable target following under measurement noise, moving goals, and obstacles. The planning algorithms were developed and evaluated in MATLAB, then integrated and validated on a ROS mobile-robot platform.
+An indoor mobile-robot project investigating how UWB target sensing, global-local path planning, and motion control can support stable target following under measurement noise, moving goals, and obstacles.
 
 | Research question | My role | Main methods | Validation |
 | --- | --- | --- | --- |
