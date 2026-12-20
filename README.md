@@ -1,6 +1,6 @@
 # FollowMe: Autonomous Shopping Cart
 
-**[Complete project page](https://zr057.github.io/projects/follow-me-shopping-robot.html)** · **[中文](README_CN.md)** · **[Reproducibility](docs/REPRODUCIBILITY.md)**
+**[Complete project page](https://zr057.github.io/projects/follow-me-shopping-robot.html)** · **[中文](README_CN.md)**
 
 An indoor mobile-robot project investigating how UWB target sensing, global-local path planning, and motion control can support stable target following under measurement noise, moving goals, and obstacles.
 
@@ -25,12 +25,12 @@ An indoor mobile-robot project investigating how UWB target sensing, global-loca
 
 ## Research approach
 
-1. **Target sensing:** two vehicle-mounted UWB receivers and one target-worn tag provide relative bearing and range without presenting the arrangement as three-anchor TOA trilateration.
+1. **Target sensing:** two vehicle-mounted UWB receivers and one target-worn tag provide relative bearing and range.
 2. **State estimation:** a variable-step Kalman filter uses measurement timestamps to reduce the effect of irregular sampling and measurement fluctuation.
 3. **Global planning:** the improved A* uses target-oriented direction screening, obstacle-aware heuristic weighting, and redundant-node removal.
 4. **Local planning:** the improved DWA evaluates heading, obstacle clearance, and speed while remaining guided by the global route.
 5. **Motion execution:** ROS coordinates sensing, mapping, navigation, and planning, while the STM32 controller executes the resulting motion commands.
-6. **Validation:** MATLAB simulations evaluate planning efficiency across static and dynamic scenarios; ROS-platform trials evaluate navigation, target following, and obstacle avoidance.
+6. **Validation:** planning efficiency, navigation accuracy, following stability, and obstacle avoidance are evaluated in simulation and physical tests.
 
 ## Planning results
 
@@ -43,15 +43,15 @@ Across the reported **15×15, 30×30, and 45×45** simulated maps, the improved 
 | Turning points | **−38.72%** |
 | Cumulative turning angle | **−53.09%** |
 
-The larger numerical example belongs specifically to the **45×45 map**, rather than representing the three-map average: explored nodes decreased from **785 to 202** (**−74.27%**), runtime from **0.1321 s to 0.0473 s**, and cumulative turning angle from **540° to 218.68°**.
+On the **45×45 map**, explored nodes decreased from **785 to 202** (**−74.27%**), runtime from **0.1321 s to 0.0473 s**, and cumulative turning angle from **540° to 218.68°**.
 
-The fused A*/DWA workflow was evaluated in five MATLAB scenarios covering lane changes, turns, a U-turn, and moving-obstacle avoidance. The improved evaluation function kept local trajectories consistent with the globally planned route while accounting for heading, obstacle clearance, and speed.
+The fused A*/DWA workflow was evaluated in five scenarios covering lane changes, turns, a U-turn, and moving-obstacle avoidance. The improved evaluation function kept local trajectories consistent with the globally planned route while accounting for heading, obstacle clearance, and speed.
 
 <p align="center">
   <img src="assets/experiments/astar-comparison-45x45-en.png" width="560" alt="Baseline and improved A-star paths on a 45 by 45 grid map">
 </p>
 
-<p align="center"><em>Original English MATLAB result: baseline A* (red) and improved A* (green) on the 45×45 map.</em></p>
+<p align="center"><em>Baseline A* (red) and improved A* (green) on the 45×45 map.</em></p>
 
 ## Physical platform and validation
 
@@ -68,7 +68,7 @@ The fused A*/DWA workflow was evaluated in five MATLAB scenarios covering lane c
 | Static obstacle avoidance | Dynamic obstacle avoidance |
 | --- | --- |
 | <img src="assets/experiments/ros-static-avoidance.png" width="360" alt="ROS output from the static obstacle-avoidance experiment"> | <img src="assets/experiments/ros-dynamic-avoidance.png" width="360" alt="ROS output from the dynamic obstacle-avoidance experiment"> |
-| Original ROS result with static-obstacle regions and the executed path. | Original ROS result with static and moving-obstacle regions and the executed path. |
+| Static-obstacle regions and the executed path. | Static and moving-obstacle regions and the executed path. |
 
 - **UWB filtering:** three walking routes repeated three times; MSE 0.0143 m², MAE 0.0938 m, maximum deviation 0.2847 m, and 73.04% trajectory-roughness reduction.
 - **Repeated navigation:** ten trials between fixed start and target positions, with a mean lateral offset of 0.012 ± 0.012 m and a mean heading deviation of 1.9 ± 1.0°.
@@ -88,9 +88,7 @@ Relative to the traditional fused planner, ROS-platform experiments reduced path
 - Evaluated positioning, trajectory, planning, and following performance.
 - Managed project documentation and final presentation materials.
 
-## Reproducible implementation
-
-The project combined MATLAB algorithm development with ROS/C++ sensing and navigation integration and STM32 motion control. This repository organizes executable reference implementations of the planning methods and regression tests for inspection and reuse.
+## Code
 
 - [`astar.py`](src/follow_me_planner/astar.py): baseline and improved grid planning
 - [`dwa.py`](src/follow_me_planner/dwa.py): DWA-style local trajectory evaluation
@@ -99,11 +97,5 @@ The project combined MATLAB algorithm development with ROS/C++ sensing and navig
 ```bash
 python -m unittest discover -s tests -v
 ```
-
-## Evaluation scope
-
-- MATLAB experiments cover static-grid planning and five dynamic driving scenarios.
-- ROS-platform experiments cover Gmapping-based environment mapping, autonomous navigation, and static/dynamic obstacle avoidance.
-- UWB experiments cover target-state filtering, repeated navigation, and following-distance control in indoor environments.
 
 **Project:** Undergraduate Innovation Training Project, Hefei University of Technology · **Period:** Apr 2025–Apr 2026
