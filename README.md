@@ -1,6 +1,6 @@
 # FollowMe: Autonomous Shopping Cart
 
-**[Complete project page](https://zr057.github.io/projects/follow-me-shopping-robot.html)** · **[中文](README_CN.md)**
+**[Complete project page](https://zr057.github.io/projects/follow-me-shopping-robot.html)**
 
 An indoor mobile-robot project investigating how UWB target sensing, global-local path planning, and motion control can support stable target following under measurement noise, moving goals, and obstacles.
 
